@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotización Agencia de Viajes</title>
+</head>
+<body>
+    <h1>Cotización de servicios turisticos</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <h3>Datos de cliente</h3>
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+        <input type="email" name="email" placeholder="Correo electórnico" required>
+        <input type="text" name="telefono" placeholder="Teléfono" required>
+
+        <h3>Servicios</h3>
+        <input type="number" step="1" name="entradas" placeholder="Entradas">
+        <input type="number" step="1" name="seguros" placeholder="Seguros">
+        <input type="number" step="1" name="guias" placeholder="Guías">
+        <input type="number" step="1" name="vehiculos" placeholder="Vehículos">
+        <input type="number" step="1" name="alimentacion" placeholder="Alimentación">
+        <div class="servicio">
+        <label>
+            <input type="checkbox" name="fotografia">
+            Servicio de Fotografía
+        </label>
+        </div>
+        <br><br>
+
+        <button type="submit">Calcular Cotización</button>
+    </form>
+</body>
+</html>

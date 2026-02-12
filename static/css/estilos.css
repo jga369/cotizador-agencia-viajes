@@ -1,0 +1,78 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f2f2;
+}
+form{
+    background: white;
+    padding: 20px;
+    width: 400px;
+    margin: auto;
+    border-radius: 10px;
+}
+input, button{
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+.cotizacion-box {
+    background: white;
+    padding: 30px;
+    width: 600px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+button {
+    background: #0a7cff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #055ec4;
+}
+/* Caja principal */
+.cotizacion-box {
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+/* Encabezados */
+th {
+    background-color: #f2f2f2;
+}
+
+/* Centrar cantidades y subtotales */
+td.cantidad, td.subtotal, td.valor-unitario {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Fila total general */
+.total-row th, .total-row td {
+    font-weight: bold;
+    background-color: #e6e6e6;
+}
+
+/* Botones */
+button, a button {
+    margin: 5px;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}

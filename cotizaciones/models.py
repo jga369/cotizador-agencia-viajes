@@ -11,13 +11,15 @@ class Cliente (models.Model):
         return self.nombre
     
 class Cotizacion(models.Model):
-    cliente=models.ForeignKey(Cliente, on_delete=models.CASCADE)
-    entradas= models.ImageField(default=0)
-    guias= models.IntegerField(default=0)
-    vehiculos = models.IntegerField(default=0)
-    alimentacion= models.IntegerField(default=0)
-    fotografia= models.BooleanField(default=True)
-    total= models.DecimalField(max_digits=20, decimal_places=2, default=0)
+    cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)
+    entradas = models.IntegerField( default=0)
+    seguros = models.IntegerField( default=0)
+    guias = models.IntegerField( default=0)
+    vehiculos = models.IntegerField( default=0)
+    alimentacion = models.IntegerField( default=0)
+    fotografia = models.BooleanField(default=False)
+    total = models.DecimalField(max_digits=10, decimal_places=2)
+    
 
 def __str__(self):
     return f"Cotizacion #{self.id} - {self.nombre}"
