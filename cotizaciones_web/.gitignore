@@ -1,0 +1,22 @@
+# 🔹 Entorno virtual
+venv/
+env/
+
+# 🔹 Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 🔹 Base de datos local de Django
+db.sqlite3
+
+# 🔹 Variables de entorno (claves, passwords)
+.env
+
+# 🔹 Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# 🔹 Archivos de VS Code (opcional)
+.vscode/
