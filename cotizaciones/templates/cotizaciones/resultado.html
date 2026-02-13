@@ -29,61 +29,61 @@
             <th>Valor Unitario</th>
             <th>Subtotal</th>
         </tr>
-
+    
         {% if cotizacion.entradas %}
         <tr>
             <td>Entradas</td>
-            <td class="cantidad">{{ cotizacion.entradas }}</td> <!-- solo número -->
-            <td class="valor-unitario">$ {{ precio_entrada|intcomma }}</td> <!-- valor unitario -->
-            <td class="subtotal">$ {{ subtotal_entradas|intcomma }}</td> <!-- subtotal -->
+            <td class="cantidad">{{ cotizacion.entradas }}</td>
+            <td class="valor-unitario">$ {{ precio_entrada|intcomma }}</td>
+            <td class="subtotal">$ {{ subtotal_entradas|intcomma }}</td>
         </tr>
         {% endif %}
-
+    
         {% if cotizacion.seguros %}
         <tr>
             <td>Seguros</td>
             <td class="cantidad">{{ cotizacion.seguros }}</td>
-            <td class="valor-unitario">$ {{ subtotal_seguros|divisibleby:cotizacion.seguros|intcomma }}</td>
+            <td class="valor-unitario">$ {{ precio_seguro|intcomma }}</td>
             <td class="subtotal">$ {{ subtotal_seguros|intcomma }}</td>
         </tr>
         {% endif %}
-
+    
         {% if cotizacion.guias %}
         <tr>
             <td>Guías</td>
             <td class="cantidad">{{ cotizacion.guias }}</td>
-            <td class="valor-unitario">$ {{ subtotal_guias|divisibleby:cotizacion.guias|intcomma }}</td>
+            <td class="valor-unitario">$ {{ precio_guia|intcomma }}</td>
             <td class="subtotal">$ {{ subtotal_guias|intcomma }}</td>
         </tr>
         {% endif %}
-
+    
         {% if cotizacion.vehiculos %}
         <tr>
             <td>Vehículos</td>
             <td class="cantidad">{{ cotizacion.vehiculos }}</td>
-            <td class="valor-unitario">$ {{ subtotal_vehiculos|divisibleby:cotizacion.vehiculos|intcomma }}</td>
+            <td class="valor-unitario">$ {{ precio_vehiculo|intcomma }}</td>
             <td class="subtotal">$ {{ subtotal_vehiculos|intcomma }}</td>
         </tr>
         {% endif %}
-
+    
         {% if cotizacion.alimentacion %}
         <tr>
             <td>Alimentación</td>
             <td class="cantidad">{{ cotizacion.alimentacion }}</td>
-            <td class="valor-unitario">$ {{ subtotal_alimentacion|divisibleby:cotizacion.alimentacion|intcomma }}</td>
+            <td class="valor-unitario">$ {{ precio_alimentacion|intcomma }}</td>
             <td class="subtotal">$ {{ subtotal_alimentacion|intcomma }}</td>
         </tr>
         {% endif %}
-
+    
         {% if cotizacion.fotografia %}
         <tr>
             <td>Fotografía</td>
             <td class="cantidad">1</td>
-            <td class="valor-unitario">$ {{ subtotal_fotografia|intcomma }}</td>
+            <td class="valor-unitario">$ {{ precio_fotografia|intcomma }}</td>
             <td class="subtotal">$ {{ subtotal_fotografia|intcomma }}</td>
         </tr>
         {% endif %}
-
+    
         <tr class="total-row">
             <th colspan="3">Total General</th>
             <th>$ {{ total|intcomma }}</th>

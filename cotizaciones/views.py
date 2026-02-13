@@ -3,7 +3,17 @@ from .models import Cliente, Cotizacion
 from django.http import HttpResponse
 from django.template.loader import render_to_string
 from xhtml2pdf import pisa
+import os
+from django.conf import settings
 
+
+def link_callback(uri, rel):
+    if uri.startswith(settings.STATIC_URL):
+        path = os.path.join(settings.BASE_DIR, uri.replace(settings.STATIC_URL, "static/"))
+    else:
+        path = os.path.join(settings.BASE_DIR, uri)
+
+    return path
 def formulario(request):
     if request.method == "POST":
         # PRECIOS UNITARIOS
@@ -123,6 +133,7 @@ def generar_pdf(request, id):
     PRECIO_ALIMENTACION = 40000
     PRECIO_FOTOGRAFIA = 100000
 
+    # Cantidades
     entradas = cotizacion.entradas or 0
     seguros = cotizacion.seguros or 0
     guias = cotizacion.guias or 0
@@ -130,6 +141,7 @@ def generar_pdf(request, id):
     alimentacion = cotizacion.alimentacion or 0
     fotografia = 1 if cotizacion.fotografia else 0
 
+    # Subtotales
     subtotal_entradas = entradas * PRECIO_ENTRADA
     subtotal_seguros = seguros * PRECIO_SEGURO
     subtotal_guias = guias * PRECIO_GUIA
@@ -146,9 +158,18 @@ def generar_pdf(request, id):
         subtotal_fotografia
     )
 
-    html = render_to_string('cotizaciones/resultado.html', {
+    
+    html = render_to_string('cotizaciones/pdf.html', {
         'cotizacion': cotizacion,
         'cliente': cliente,
+        # Precios
+        'precio_entrada': PRECIO_ENTRADA,
+        'precio_seguro': PRECIO_SEGURO,
+        'precio_guia': PRECIO_GUIA,
+        'precio_vehiculo': PRECIO_VEHICULO,
+        'precio_alimentacion': PRECIO_ALIMENTACION,
+        'precio_fotografia': PRECIO_FOTOGRAFIA,
+        #Subtotales
         'subtotal_entradas': subtotal_entradas,
         'subtotal_seguros': subtotal_seguros,
         'subtotal_guias': subtotal_guias,
@@ -158,10 +179,12 @@ def generar_pdf(request, id):
         'total': total
     })
 
-    response = HttpResponse(content_type='application/pdf')
-    response['Content-Disposition'] = 'attachment; filename="cotizacion.pdf"'
+    
+    
+    response = HttpResponse(content_type='application/pdf.html')
+    response['Content-Disposition'] = 'inline; filename="cotizacion.pdf"'
 
-    pisa.CreatePDF(html, dest=response)
+    pisa_status = pisa.CreatePDF(html, dest=response, link_callback=link_callback)
 
     return response
 
